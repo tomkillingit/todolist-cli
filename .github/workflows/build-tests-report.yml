@@ -38,7 +38,7 @@ jobs:
         cache: maven
     - name: Build with Maven
       run: mvn -B package --file pom.xml
-    - name: Generate Jacoco reporter
+    - name: generate jacoco reporter
       run: mvn jacoco:report
     - name: jacoco-reporter
       uses: PavanMudigonda/jacoco-reporter@v5.2.1
@@ -47,5 +47,5 @@ jobs:
         github_token: ${{ secrets.GITHUB_TOKEN }}
     - name: Ajouter le rapport de couverture à Github Summary
       run: echo "${{ steps.jacoco-reporter.outputs.coverageSummary }}" >> $GITHUB_STEP_SUMMARY
-
-
+    
+    
